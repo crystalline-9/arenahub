@@ -1,0 +1,49 @@
+{% load facility_tags %}
+
+<article class="facility-card">
+  <div class="facility-card__media">
+
+    {% facility_image facility as image_url %}
+
+    {% if image_url %}
+      <img
+        class="facility-card__image"
+        src="{{ image_url }}"
+        alt="{{ facility.name }}"
+        loading="lazy"
+      >
+    {% else %}
+      <div class="facility-card__placeholder">
+        {{ facility.sport.name }}
+      </div>
+    {% endif %}
+
+    <span class="facility-card__category"> {{ facility.sport.name }} </span>
+  </div>
+
+  <div class="facility-card__body">
+    <p class="facility-card__reference">
+      Facility / {{ facility.pk|stringformat:"03d" }}
+    </p>
+
+    <h3 class="facility-card__title">{{ facility.name }}</h3>
+
+    <p class="facility-card__description">
+      {{ facility.description|truncatewords:20 }}
+    </p>
+
+    <p class="facility-card__capacity">CAPACITY / {{ facility.capacity }}</p>
+
+    <div class="facility-card__footer">
+      <div class="facility-card__price">
+        ${{ facility.hourly_rate|floatformat:2 }}
+        <span class="facility-card__price-unit"> /hr </span>
+      </div>
+
+      <button type="button" class="btn btn--secondary btn--sm">
+        Explore
+        <span class="btn__icon" aria-hidden="true">↗</span>
+      </button>
+    </div>
+  </div>
+</article>

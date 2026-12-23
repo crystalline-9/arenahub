@@ -1,0 +1,273 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>ArenaHub | Design System</title>
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="{% static 'css/tokens.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/base.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/components.css' %}" />
+
+    <style>
+      body {
+        margin: 0;
+        padding: var(--space-8);
+        background: var(--color-background);
+        color: var(--color-text);
+        font-family: var(--font-body);
+      }
+
+      .preview-container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .eyebrow {
+        color: var(--color-primary);
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        font-family: var(--font-display);
+        font-size: var(--text-hero);
+        font-weight: var(--weight-extrabold);
+        font-style: italic;
+        line-height: 0.95;
+        text-transform: uppercase;
+        margin: var(--space-6) 0;
+      }
+
+      h1 span {
+        color: var(--color-primary);
+      }
+
+      h2 {
+        font-family: var(--font-display);
+        text-transform: uppercase;
+      }
+
+      section {
+        padding: var(--space-8) 0;
+        border-top: 1px solid var(--color-border);
+      }
+
+      .palette {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: var(--space-4);
+      }
+
+      .swatch {
+        height: 100px;
+        border: 1px solid var(--color-border);
+      }
+
+      .colour-name {
+        font-weight: var(--weight-bold);
+        margin-bottom: var(--space-1);
+      }
+
+      .colour-value {
+        color: var(--color-text-muted);
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+      }
+
+      .preview-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-6);
+        padding: var(--space-4) var(--space-6);
+        background: var(--color-primary);
+        color: var(--color-black);
+        border: 1px solid var(--color-primary);
+        border-radius: var(--radius-sm);
+        font-family: var(--font-body);
+        font-weight: var(--weight-bold);
+        text-transform: uppercase;
+        cursor: pointer;
+        transition:
+          background var(--duration-fast),
+          border-color var(--duration-fast),
+          transform var(--duration-fast);
+      }
+
+      .preview-button:hover {
+        background: var(--color-primary-hover);
+        border-color: var(--color-primary-hover);
+        transform: translateY(-2px);
+      }
+
+      .preview-button:active {
+        background: var(--color-primary-active);
+        border-color: var(--color-primary-active);
+        transform: translateY(0);
+      }
+
+      .preview-button:focus-visible {
+        outline: 2px solid var(--color-white);
+        outline-offset: 4px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .preview-button {
+          transition: none;
+        }
+
+        .preview-button:hover {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="preview-container">
+      <p class="eyebrow">ArenaHub / Component Lab / 001</p>
+
+      <h1>
+        Built for<br />
+        <span>the game.</span>
+      </h1>
+
+      <p>Industrial. Athletic. Functional. Uncompromising.</p>
+
+      <section>
+        <p class="eyebrow">01 / Visual foundations</p>
+        <h2>Colour palette</h2>
+
+        <div class="palette">
+          <div>
+            <div class="swatch" style="background: var(--color-primary)"></div>
+            <p class="colour-name">Arena Orange</p>
+            <span class="colour-value">#F74902</span>
+          </div>
+
+          <div>
+            <div class="swatch" style="background: var(--color-black)"></div>
+            <p class="colour-name">Carbon Black</p>
+            <span class="colour-value">#0D0D0D</span>
+          </div>
+
+          <div>
+            <div class="swatch" style="background: var(--color-asphalt)"></div>
+            <p class="colour-name">Asphalt</p>
+            <span class="colour-value">#202020</span>
+          </div>
+
+          <div>
+            <div class="swatch" style="background: var(--color-iron)"></div>
+            <p class="colour-name">Iron Grey</p>
+            <span class="colour-value">#404040</span>
+          </div>
+
+          <div>
+            <div class="swatch" style="background: var(--color-steel)"></div>
+            <p class="colour-name">Steel Grey</p>
+            <span class="colour-value">#969696</span>
+          </div>
+
+          <div>
+            <div class="swatch" style="background: var(--color-chalk)"></div>
+            <p class="colour-name">Chalk White</p>
+            <span class="colour-value">#F2F0EB</span>
+          </div>
+
+          <div>
+            <div class="swatch" style="background: var(--color-white)"></div>
+            <p class="colour-name">Pure White</p>
+            <span class="colour-value">#FFFFFF</span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <p class="eyebrow">02 / Interactive components</p>
+        <h2>Button library</h2>
+
+        <div
+          style="
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: var(--space-6);
+            margin-top: var(--space-6);
+          "
+        >
+          <!-- Primary -->
+          <button type="button" class="btn btn--primary">
+            Book your session
+            <span class="btn__icon" aria-hidden="true">↗</span>
+          </button>
+
+          <!-- Secondary -->
+          <button type="button" class="btn btn--secondary">
+            Explore facilities
+            <span class="btn__icon" aria-hidden="true">→</span>
+          </button>
+
+          <!-- Angular -->
+          <button type="button" class="btn btn--angular">
+            Claim your time
+            <span class="btn__icon" aria-hidden="true">→</span>
+          </button>
+
+          <!-- Minimal -->
+          <button type="button" class="btn btn--minimal">
+            View details
+            <span class="btn__icon" aria-hidden="true">↗</span>
+          </button>
+
+          <!-- Disabled -->
+          <button type="button" class="btn btn--primary" disabled>
+            Fully booked
+          </button>
+
+          <!-- Small -->
+          <button type="button" class="btn btn--primary btn--sm">
+            Small button
+          </button>
+
+          <!-- Large -->
+          <button type="button" class="btn btn--primary btn--lg">
+            Large button
+            <span class="btn__icon" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+      <section>
+        <p class="eyebrow">03 / Content components</p>
+        <h2>Facility cards</h2>
+
+        <p class="text-muted">
+          {{ facilities|length }} active facilities loaded from the database.
+        </p>
+
+        <div class="facility-grid" style="margin-top: var(--space-6)">
+          {% for facility in facilities %} 
+            {% include 'includes/facility_card.html' with facility=facility only %} 
+          {% empty %}
+          <p>No facilities are currently available.</p>
+
+          {% endfor %}
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

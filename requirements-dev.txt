@@ -1,0 +1,2 @@
+-r backend/requirements.txt
+Pillow==13.0.0
