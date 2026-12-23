@@ -1,0 +1,33 @@
+<footer class="site-footer">
+    <div class="container">
+
+        <div class="site-footer__main">
+
+            <div class="site-footer__identity">
+                <a href="{% url 'home' %}" class="brand" aria-label="ArenaHub home">
+                    <span class="brand__wordmark">
+                        ARENA<span class="brand__accent">HUB</span>
+                    </span>
+                    <span class="brand__tagline">Built for the game</span>
+                </a>
+
+                <p class="site-footer__description">
+                    Find your facility. Claim your time.
+                    Get in the game.
+                </p>
+            </div>
+
+            <nav class="site-footer__nav" aria-label="Footer navigation">
+                <h2 class="site-footer__heading">Explore</h2>
+                <a href="{% url 'home' %}">Home</a>
+            </nav>
+
+        </div>
+
+        <div class="site-footer__bottom">
+            <p>&copy; {% now "Y" %} ArenaHub</p>
+            <p>Fictional platform / Portfolio demonstration</p>
+        </div>
+
+    </div>
+</footer>
