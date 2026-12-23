@@ -16,3 +16,6 @@ class DesignSystemView(TemplateView):
         )
 
         return context
+
+class HomeView(TemplateView):
+    template_name = "home.html"

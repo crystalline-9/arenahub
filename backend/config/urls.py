@@ -1,10 +1,11 @@
 from django.conf import settings
 from django.contrib import admin
 from django.urls import path
-from facilities.views import DesignSystemView
+from facilities.views import DesignSystemView, HomeView
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path("", HomeView.as_view(), name="home"),
+    path("admin/", admin.site.urls),
 ]
 
 # Development-only design system preview
