@@ -83,3 +83,98 @@
 .featured-facilities .facility-grid {
     margin-top: var(--space-8);
 }
+
+/* ========================================
+   FACILITY DIRECTORY
+   ======================================== */
+
+.facility-directory {
+    min-height: 70vh;
+    background: var(--color-background);
+}
+
+.facility-directory h1 {
+    font-size: var(--text-hero);
+    font-weight: 800;
+    font-style: italic;
+    line-height: 0.95;
+    margin-block: var(--space-4);
+}
+
+.facility-directory .text-muted {
+    font-size: var(--text-lg);
+    line-height: 1.6;
+}
+
+.facility-directory .facility-grid {
+    margin-top: var(--space-8);
+}
+
+/* Facility directory filters */
+
+.facility-filters {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+    padding: var(--space-6);
+    background: var(--color-asphalt);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-primary);
+}
+
+.facility-filters__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    flex: 1;
+    min-width: 200px;
+}
+
+.facility-filters label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+}
+
+.facility-filters select {
+    width: 100%;
+    min-height: 48px;
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-black);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    cursor: pointer;
+}
+
+.facility-filters select:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.facility-filters .btn {
+    min-height: 48px;
+}
+
+/* Responsive filter controls */
+
+@media (max-width: 640px) {
+    .facility-filters {
+        flex-direction: column;
+        align-items: stretch;
+        padding: var(--space-4);
+    }
+
+    .facility-filters__field {
+        min-width: 0;
+    }
+
+    .facility-filters .btn {
+        width: 100%;
+    }
+}

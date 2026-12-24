@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Explore Facilities | ArenaHub{% endblock %}
+
+{% block content %}
+
+<section class="section facility-directory">
+    <div class="container">
+
+        <p class="eyebrow">ArenaHub / Facility Directory</p>
+
+        <h1>Find your <span class="text-accent">arena.</span></h1>
+
+        <p class="text-muted">
+            Explore our sports facilities and find your next place to play.
+        </p>
+
+        <form method="get" class="facility-filters">
+
+            <div class="facility-filters__field">
+                <label for="sport">Filter by sport</label>
+
+                <select name="sport" id="sport">
+                    <option value="">All sports</option>
+
+                    {% for sport in sports %}
+                        <option value="{{ sport.name }}" {% if selected_sport == sport.name %}selected{% endif %}>
+                            {{ sport.name }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn--primary">
+                Apply filters
+            </button>
+
+            <a href="{% url 'facilities:list' %}" class="btn btn--secondary">
+                Reset
+            </a>
+
+        </form>
+
+        <div class="facility-grid">
+
+            {% for facility in facilities %}
+                {% include 'includes/facility_card.html' with facility=facility only %}
+            {% empty %}
+                <p>No facilities are currently available.</p>
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
