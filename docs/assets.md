@@ -65,3 +65,21 @@ Fonts are currently loaded through Google Fonts. Local hosting and inclusion of 
 ## 6. Future Assets
 
 Any additional third-party visual assets must have appropriate usage permissions and documented attribution where required.
+
+## Homepage Hero Image
+
+- Asset: `hero-hockey-tunnel.webp`
+- Source: Original AI-generated imagery using OpenAI image tools.
+- Subject: Fictional hockey player in an industrial arena tunnel.
+- Visual direction: Black and charcoal with orange backlighting.
+- Maximum optimization dimensions: 1920 × 1920 pixels.
+- Output format: WebP.
+- Original size: 1611.7 KB.
+- Optimized size: 68.7 KB.
+- Size reduction: 95.7%.
+
+The image does not intentionally depict any real athlete,
+team, or official sports organization branding.
+
+Hero images use the `hero-` filename prefix to receive
+higher-resolution processing in the optimization script.

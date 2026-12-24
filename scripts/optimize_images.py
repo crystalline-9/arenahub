@@ -7,6 +7,7 @@ SOURCE_DIR = ROOT_DIR / "assets" / "originals"
 OUTPUT_DIR = ROOT_DIR / "backend" / "static" / "images"
 
 MAX_SIZE = (1200, 1200)
+HERO_MAX_SIZE = (1920, 1920)
 QUALITY = 85
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -16,7 +17,15 @@ for image_path in SOURCE_DIR.glob("*.png"):
 
     with Image.open(image_path) as image:
         image = image.convert("RGB")
-        image.thumbnail(MAX_SIZE, Image.Resampling.LANCZOS)
+
+        max_size = (
+            HERO_MAX_SIZE
+            if image_path.stem.startswith("hero-")
+            else MAX_SIZE
+        )
+
+        image.thumbnail(max_size, Image.Resampling.LANCZOS)
+
         image.save(
             output_path,
             format="WEBP",
