@@ -40,10 +40,10 @@
         <span class="facility-card__price-unit"> /hr </span>
       </div>
 
-      <button type="button" class="btn btn--secondary btn--sm">
+      <a href="{% url 'facilities:detail' facility.pk %}" class="btn btn--secondary btn--sm">
         Explore
-        <span class="btn__icon" aria-hidden="true">↗</span>
-      </button>
+        <span class="btn__icon" aria-hidden="true">&#x2197;&#xFE0E;</span>
+      </a>
     </div>
   </div>
 </article>

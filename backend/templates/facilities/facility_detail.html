@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% load facility_tags %}
+
+{% block title %}{{ facility.name }} | ArenaHub{% endblock %}
+
+{% block content %}
+
+<section class="section facility-detail">
+    <div class="container">
+
+        <a href="{% url 'facilities:list' %}" class="facility-detail__back">
+            &#8592; Back to facilities
+        </a>
+
+        <div class="facility-detail__grid">
+
+            <div class="facility-detail__media">
+                {% facility_image facility as image_url %}
+
+                {% if image_url %}
+                    <img src="{{ image_url }}" alt="{{ facility.name }}" class="facility-detail__image">
+                {% else %}
+                    <div class="facility-card__placeholder">
+                        {{ facility.sport.name }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="facility-detail__content">
+
+                <p class="eyebrow">
+                    {{ facility.sport.name }} / Facility {{ facility.pk|stringformat:"03d" }}
+                </p>
+
+                <h1>{{ facility.name }}</h1>
+
+                <p class="facility-detail__description">
+                    {{ facility.description }}
+                </p>
+
+                <div class="facility-detail__stats">
+
+                    <div class="facility-detail__stat">
+                        <p class="eyebrow">Hourly rate</p>
+                        <p class="facility-detail__value">
+                            ${{ facility.hourly_rate|floatformat:2 }}
+                        </p>
+                    </div>
+
+                    <div class="facility-detail__stat">
+                        <p class="eyebrow">Capacity</p>
+                        <p class="facility-detail__value">
+                            {{ facility.capacity }}
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="section facility-availability">
+    <div class="container">
+
+        <p class="eyebrow">Reservations / Schedule</p>
+
+        <h2>Available time slots</h2>
+
+        <p class="text-muted">
+            Find a time that works for your game.
+            All reservations are one hour.
+        </p>
+
+        {% regroup available_slots by local_date as slot_days %}
+
+        {% for day in slot_days %}
+
+            <div class="availability-day">
+
+                <h3 class="availability-day__title">
+                    {{ day.grouper|date:"l, F j" }}
+                </h3>
+
+                <div class="availability-grid">
+
+                    {% for slot in day.list %}
+
+                        <div class="availability-slot">
+                            <span class="availability-slot__time">
+                                {{ slot.start_time|time:"g:i A" }}
+                                –
+                                {{ slot.end_time|time:"g:i A" }}
+                            </span>
+
+                            <span class="availability-slot__status">
+                                Available
+                            </span>
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p class="availability-empty">
+                No upcoming time slots are currently available.
+                Please check back later.
+            </p>
+
+        {% endfor %}
+
+    </div>
+</section>
+
+{% endblock %}

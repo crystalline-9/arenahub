@@ -6,10 +6,9 @@ from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.utils import timezone
-from bookings.models import Booking
 
 from bookings.models import Booking
-from facilities.models import Sport, Facility, TimeSlot
+from facilities.models import Facility, Sport, TimeSlot
 
 
 class Command(BaseCommand):
@@ -136,7 +135,7 @@ class Command(BaseCommand):
             )
         )
 
-                # 4. Seed demonstration users
+        # 4. Seed demonstration users
 
         self.stdout.write("Creating demonstration users...")
 
@@ -174,7 +173,7 @@ class Command(BaseCommand):
             )
         )
 
-                # 5. Seed demonstration bookings
+        # 5. Seed demonstration bookings
 
         self.stdout.write("Creating demonstration bookings...")
 

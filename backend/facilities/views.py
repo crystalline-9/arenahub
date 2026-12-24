@@ -1,6 +1,9 @@
-from django.views.generic import ListView, TemplateView
+from django.utils import timezone
+from django.views.generic import DetailView, ListView, TemplateView
 
-from .models import Facility, Sport
+from bookings.models import Booking
+
+from .models import Facility, Sport, TimeSlot
 
 
 class DesignSystemView(TemplateView):
@@ -63,5 +66,41 @@ class FacilityListView(ListView):
         )
 
         context["selected_sport"] = self.request.GET.get("sport", "")
+
+        return context
+
+
+class FacilityDetailView(DetailView):
+    model = Facility
+    template_name = "facilities/facility_detail.html"
+    context_object_name = "facility"
+
+    def get_queryset(self):
+        return (
+            Facility.objects
+            .filter(is_active=True)
+            .select_related("sport")
+        )
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        available_slots = (
+            TimeSlot.objects
+            .filter(
+                facility=self.object,
+                is_active=True,
+                start_time__gt=timezone.now(),
+            )
+            .exclude(
+                bookings__status=Booking.Status.CONFIRMED
+            )
+            .order_by("start_time")
+        )
+
+        for slot in available_slots:
+            slot.local_date = timezone.localtime(slot.start_time).date()
+
+        context["available_slots"] = available_slots
 
         return context

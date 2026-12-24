@@ -180,3 +180,22 @@ button:disabled {
 #main-content {
     flex: 1;
 }
+
+/* Accessibility: skip navigation */
+
+.skip-link {
+    position: fixed;
+    top: var(--space-4);
+    left: var(--space-4);
+    z-index: 1000;
+    padding: var(--space-3) var(--space-6);
+    background: var(--color-primary);
+    color: var(--color-black);
+    font-weight: 700;
+    text-decoration: none;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
