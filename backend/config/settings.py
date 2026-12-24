@@ -138,3 +138,11 @@ STATICFILES_DIRS = [
 ]
 
 STATIC_ROOT = BASE_DIR / "staticfiles"
+
+
+
+# Authentication
+
+LOGIN_URL = "accounts:login"
+LOGIN_REDIRECT_URL = "facilities:list"
+LOGOUT_REDIRECT_URL = "home"

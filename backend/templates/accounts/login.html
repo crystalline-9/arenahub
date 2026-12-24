@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Log In | ArenaHub{% endblock %}
+
+{% block content %}
+<section class="section auth-section">
+    <div class="container">
+        <div class="auth-panel">
+            <p class="eyebrow">ArenaHub / Member Access</p>
+
+            <h1>Back in the <span class="text-accent">game.</span></h1>
+
+            <p class="auth-panel__description">
+                Log in to reserve your next time slot
+                and manage your bookings.
+            </p>
+
+            <form method="post" class="auth-form">
+                {% csrf_token %}
+
+                {{ form.as_div }}
+
+                {% if next %}
+                    <input type="hidden" name="next" value="{{ next }}">
+                {% endif %}
+
+                <button type="submit" class="btn btn--primary btn--lg">
+                    Log in
+                </button>
+            </form>
+
+            <p class="auth-panel__footer">
+                New to ArenaHub?
+                <a href="{% url 'accounts:register' %}">
+                    Create an account
+                </a>
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}

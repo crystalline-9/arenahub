@@ -7,6 +7,7 @@ urlpatterns = [
     path("", HomeView.as_view(), name="home"),
     path("admin/", admin.site.urls),
     path("facilities/", include("facilities.urls")),
+    path("accounts/", include("accounts.urls")),
 ]
 
 # Development-only design system preview

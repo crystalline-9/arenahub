@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Account | ArenaHub{% endblock %}
+
+{% block content %}
+<section class="section auth-section">
+    <div class="container">
+        <div class="auth-panel">
+            <p class="eyebrow">ArenaHub / Membership</p>
+
+            <h1>Join the <span class="text-accent">game.</span></h1>
+
+            <p class="auth-panel__description">
+                Create your account to reserve facilities
+                and manage your bookings.
+            </p>
+
+            <form method="post" class="auth-form">
+                {% csrf_token %}
+
+                {{ form.as_div }}
+
+                <button type="submit" class="btn btn--primary btn--lg">
+                    Create account
+                </button>
+            </form>
+
+            <p class="auth-panel__footer">
+                Already have an account?
+                <a href="{% url 'accounts:login' %}">Log in</a>
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}
