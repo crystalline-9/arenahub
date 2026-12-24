@@ -4,19 +4,57 @@
 
 {% block content %}
 
-<section class="section">
+<section class="hero">
+    <div class="container hero__inner">
+
+        <div class="hero__content">
+
+            <p class="eyebrow">
+                ArenaHub / Sports Facility Booking
+            </p>
+
+            <h1 class="hero__title">
+                Your game.<br>
+                <span class="text-accent">Your territory.</span>
+            </h1>
+
+            <p class="hero__description">
+                Find your facility. Claim your time.
+                Get in the game.
+            </p>
+
+            <div class="hero__actions">
+                <a href="#featured-facilities" class="btn btn--primary btn--lg">
+                    Find your arena
+                    <span class="btn__icon" aria-hidden="true">&#x2197;&#xFE0E;</span>
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section id="featured-facilities" class="section featured-facilities">
     <div class="container">
 
-        <p class="eyebrow">ArenaHub / Sports Facility Booking</p>
+        <p class="eyebrow">Explore / Facilities</p>
 
-        <h1>
-            Your game.<br>
-            <span class="text-accent">Your territory.</span>
-        </h1>
+        <h2>Featured facilities</h2>
 
         <p class="text-muted">
-            Find your facility. Claim your time. Get in the game.
+            Discover your next place to play.
         </p>
+
+        <div class="facility-grid">
+
+            {% for facility in featured_facilities %}
+                {% include 'includes/facility_card.html' with facility=facility only %}
+            {% empty %}
+                <p>No facilities are currently available.</p>
+            {% endfor %}
+
+        </div>
 
     </div>
 </section>
