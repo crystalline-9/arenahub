@@ -1,0 +1,52 @@
+<article class="booking-card booking-card--{{ display_status }}">
+
+    <div class="booking-card__header">
+        <p class="eyebrow">
+            {{ booking.time_slot.facility.sport.name }}
+            / Reservation #{{ booking.pk|stringformat:"04d" }}
+        </p>
+
+        <span class="booking-card__status">
+            {{ display_status|title }}
+        </span>
+    </div>
+
+    <h3>{{ booking.time_slot.facility.name }}</h3>
+
+    <div class="booking-card__details">
+        <p>
+            {{ booking.time_slot.start_time|date:"l, F j, Y" }}
+        </p>
+
+        <p>
+            {{ booking.time_slot.start_time|time:"g:i A" }}
+            –
+            {{ booking.time_slot.end_time|time:"g:i A" }} ET
+        </p>
+    </div>
+
+    {% if booking.cancelled_at %}
+        <p class="booking-card__history">
+            Cancelled on
+            {{ booking.cancelled_at|date:"F j, Y" }}
+        </p>
+    {% endif %}
+
+    <div class="booking-card__footer">
+        <div>
+            <p class="eyebrow">Reservation price</p>
+
+            <p class="booking-card__price">
+                ${{ booking.total_price|floatformat:2 }} CAD
+            </p>
+        </div>
+
+        {% if booking.time_slot.facility.is_active %}
+            <a href="{% url 'facilities:detail' booking.time_slot.facility.pk %}"
+               class="btn btn--secondary btn--sm">
+                View facility
+            </a>
+        {% endif %}
+    </div>
+
+</article>

@@ -2,6 +2,7 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods
 from django.utils import timezone
+from django.contrib import messages
 
 from facilities.models import TimeSlot
 
@@ -42,10 +43,11 @@ def booking_create(request, time_slot_id):
             error = str(exc)
             is_available = False
         else:
-            return redirect(
-                "facilities:detail",
-                pk=booking.time_slot.facility_id,
+            messages.success(
+                request,
+                "Your reservation has been confirmed.",
             )
+            return redirect("bookings:list")
 
     return render(
         request,
@@ -55,5 +57,43 @@ def booking_create(request, time_slot_id):
             "facility": time_slot.facility,
             "error": error,
             "is_available": is_available,
+        },
+    )
+
+@login_required
+def booking_list(request):
+    now = timezone.now()
+
+    bookings = (
+        Booking.objects
+        .filter(user=request.user)
+        .select_related("time_slot__facility__sport")
+    )
+
+    upcoming_bookings = bookings.filter(
+        status=Booking.Status.CONFIRMED,
+        time_slot__end_time__gt=now,
+    ).order_by("time_slot__start_time")
+
+    completed_bookings = bookings.filter(
+        status=Booking.Status.CONFIRMED,
+        time_slot__end_time__lte=now,
+    ).order_by("-time_slot__start_time")
+
+    cancelled_bookings = bookings.filter(
+        status=Booking.Status.CANCELLED,
+    ).order_by("-cancelled_at")
+
+    return render(
+        request,
+        "bookings/booking_list.html",
+        {
+            "upcoming_bookings": upcoming_bookings,
+            "completed_bookings": completed_bookings,
+            "cancelled_bookings": cancelled_bookings,
+            "upcoming_count": upcoming_bookings.count(),
+            "completed_count": completed_bookings.count(),
+            "cancelled_count": cancelled_bookings.count(),
+            "now": now,
         },
     )

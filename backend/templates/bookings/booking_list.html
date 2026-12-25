@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}My Bookings | ArenaHub{% endblock %}
+
+{% block content %}
+<section class="section bookings-dashboard">
+    <div class="container">
+
+        <p class="eyebrow">Member Access / Reservations</p>
+
+        <h1>
+            Your <span class="text-accent">bookings.</span>
+        </h1>
+
+        <p class="text-muted">
+            Manage your reservations and get back in the game.
+        </p>
+
+        <div class="dashboard-stats">
+
+            <div class="dashboard-stat">
+                <p class="eyebrow">Upcoming / Active</p>
+                <p class="dashboard-stat__value">
+                    {{ upcoming_count }}
+                </p>
+            </div>
+
+            <div class="dashboard-stat">
+                <p class="eyebrow">Completed</p>
+                <p class="dashboard-stat__value">
+                    {{ completed_count }}
+                </p>
+            </div>
+
+            <div class="dashboard-stat">
+                <p class="eyebrow">Cancelled</p>
+                <p class="dashboard-stat__value">
+                    {{ cancelled_count }}
+                </p>
+            </div>
+
+        </div>
+
+        <section class="dashboard-section">
+
+            <h2>Upcoming reservations</h2>
+
+            <div class="booking-grid">
+                {% for booking in upcoming_bookings %}
+
+                    {% include "includes/booking_card.html" with booking=booking display_status="confirmed" only %}
+
+                {% empty %}
+
+                    <div class="dashboard-empty">
+                        <p>You have no upcoming reservations.</p>
+
+                        <a href="{% url 'facilities:list' %}"
+                           class="btn btn--primary">
+                            Find your arena
+                        </a>
+                    </div>
+
+                {% endfor %}
+            </div>
+
+        </section>
+
+        <section class="dashboard-section">
+
+            <h2>Completed reservations</h2>
+
+            <div class="booking-grid">
+                {% for booking in completed_bookings %}
+
+                    {% include "includes/booking_card.html" with booking=booking display_status="completed" only %}
+
+                {% empty %}
+
+                    <p class="dashboard-empty">
+                        No completed reservations yet.
+                    </p>
+
+                {% endfor %}
+            </div>
+
+        </section>
+
+        <section class="dashboard-section">
+
+            <h2>Cancelled reservations</h2>
+
+            <div class="booking-grid">
+                {% for booking in cancelled_bookings %}
+
+                    {% include "includes/booking_card.html" with booking=booking display_status="cancelled" only %}
+
+                {% empty %}
+
+                    <p class="dashboard-empty">
+                        No cancelled reservations.
+                    </p>
+
+                {% endfor %}
+            </div>
+
+        </section>
+
+    </div>
+</section>
+{% endblock %}

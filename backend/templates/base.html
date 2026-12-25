@@ -33,7 +33,20 @@
     {% include 'includes/header.html' %}
 
     <main id="main-content" tabindex="-1">
+
+        {% if messages %}
+            <div class="container site-messages">
+                {% for message in messages %}
+                    <div class="site-message site-message--{{ message.tags }}"
+                        role="status">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
         {% block content %}{% endblock %}
+
     </main>
 
       {% include 'includes/footer.html' %}
