@@ -146,3 +146,16 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 LOGIN_URL = "accounts:login"
 LOGIN_REDIRECT_URL = "facilities:list"
 LOGOUT_REDIRECT_URL = "home"
+# Django REST Framework configuration
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework.authentication.SessionAuthentication",
+    ],
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.IsAuthenticated",
+    ],
+    "DEFAULT_PAGINATION_CLASS": (
+        "rest_framework.pagination.PageNumberPagination"
+    ),
+    "PAGE_SIZE": 10,
+}
