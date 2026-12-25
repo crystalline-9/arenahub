@@ -98,3 +98,64 @@ facility discovery and a complete reservation lifecycle.
 
 The next milestone introduces a REST API using Django
 REST Framework and the existing application services.
+
+## Day 5 - REST API Development
+
+Date: 2026-12-25
+
+### Completed
+
+- Configured Django REST Framework.
+- Established centralized and application-specific API routing.
+- Implemented public facility list and detail endpoints.
+- Implemented public availability queries.
+- Added case-insensitive sport filtering.
+- Configured page-number pagination.
+- Implemented authenticated reservation history.
+- Implemented reservation creation and cancellation endpoints.
+- Reused existing transactional reservation services.
+- Verified ownership isolation and server-controlled pricing.
+- Verified session authentication and CSRF enforcement.
+- Created API contract documentation.
+
+### Automated Testing
+
+| Test category | Passing tests |
+| --- | ---: |
+| Facility models | 18 |
+| Booking models | 13 |
+| Demo data | 4 |
+| Public website views | 16 |
+| Booking services | 18 |
+| Authentication views | 9 |
+| Reservation views | 17 |
+| Public REST API | 12 |
+| Private REST API | 20 |
+| Total | 127 |
+
+Full test suite passed in 6.223 seconds.
+Django system checks reported zero issues.
+
+### Architectural Decisions
+
+- Reuse business services across HTML and REST interfaces.
+- Separate reservation input and output serializers.
+- Require authentication by default.
+- Explicitly permit anonymous access to public resources.
+- Filter private reservations by authenticated owner.
+- Preserve cancelled reservations instead of deleting them.
+- Use same-origin session authentication for the initial
+  React integration.
+
+### Deferred Work
+
+- Expose resolved local facility image URLs through the API.
+- Production database and concurrent reservation testing.
+- API throttling and production security review.
+- API versioning and alternative authentication mechanisms
+  if required by future clients.
+
+### Next Milestone
+
+Day 6: React integration and end-to-end application testing.
+
