@@ -1,12 +1,12 @@
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
-from django.views.decorators.http import require_http_methods
+from django.views.decorators.http import require_http_methods, require_POST
 from django.utils import timezone
 from django.contrib import messages
 
 from facilities.models import TimeSlot
 
-from .services import BookingError, create_booking
+from .services import BookingError, create_booking, cancel_booking
 from .models import Booking
 
 
@@ -97,3 +97,27 @@ def booking_list(request):
             "now": now,
         },
     )
+
+@login_required
+@require_POST
+def booking_cancel(request, booking_id):
+    booking = get_object_or_404(
+        Booking,
+        pk=booking_id,
+        user=request.user,
+    )
+
+    try:
+        cancel_booking(
+            user=request.user,
+            booking_id=booking.pk,
+        )
+    except BookingError as exc:
+        messages.error(request, str(exc))
+    else:
+        messages.success(
+            request,
+            "Your reservation has been cancelled.",
+        )
+
+    return redirect("bookings:list")

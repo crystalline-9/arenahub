@@ -48,7 +48,7 @@
             <div class="booking-grid">
                 {% for booking in upcoming_bookings %}
 
-                    {% include "includes/booking_card.html" with booking=booking display_status="confirmed" only %}
+                    {% include "includes/booking_card.html" with booking=booking display_status="confirmed" now=now csrf_token=csrf_token only %}
 
                 {% empty %}
 

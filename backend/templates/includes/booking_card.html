@@ -49,4 +49,20 @@
         {% endif %}
     </div>
 
+    {% if display_status == "confirmed" and booking.time_slot.start_time > now %}
+        <form method="post"
+              action="{% url 'bookings:cancel' booking.pk %}"
+              class="booking-card__cancel-form"
+              data-confirm-cancellation>
+
+            {% csrf_token %}
+
+            <button type="submit"
+                    class="btn btn--danger btn--sm">
+                Cancel reservation
+            </button>
+
+        </form>
+    {% endif %}
+
 </article>

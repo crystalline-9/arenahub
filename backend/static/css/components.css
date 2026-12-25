@@ -612,3 +612,21 @@
 .site-message--error {
     border-left-color: #FF8585;
 }
+
+/* Destructive actions */
+
+.btn--danger {
+    background: transparent;
+    color: #FF8585;
+    border: 1px solid #FF8585;
+}
+
+.btn--danger:hover {
+    background: #FF8585;
+    color: var(--color-black);
+}
+
+.btn--danger:focus-visible {
+    outline: 2px solid #FF8585;
+    outline-offset: 3px;
+}
