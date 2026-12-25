@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Confirm Reservation | ArenaHub{% endblock %}
+
+{% block content %}
+<section class="section booking-section">
+    <div class="container">
+        <div class="booking-panel">
+
+            <p class="eyebrow">Reservations / Confirmation</p>
+
+            <h1>
+                Claim your <span class="text-accent">time.</span>
+            </h1>
+
+            <p class="text-muted">
+                Review your reservation details before confirming.
+            </p>
+
+            {% if error %}
+                <div class="booking-error" role="alert">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <dl class="booking-summary">
+
+                <div class="booking-summary__row">
+                    <dt>Facility</dt>
+                    <dd>{{ facility.name }}</dd>
+                </div>
+
+                <div class="booking-summary__row">
+                    <dt>Sport</dt>
+                    <dd>{{ facility.sport.name }}</dd>
+                </div>
+
+                <div class="booking-summary__row">
+                    <dt>Date</dt>
+                    <dd>{{ time_slot.start_time|date:"l, F j, Y" }}</dd>
+                </div>
+
+                <div class="booking-summary__row">
+                    <dt>Time (ET)</dt>
+                    <dd>
+                        {{ time_slot.start_time|time:"g:i A" }}
+                        –
+                        {{ time_slot.end_time|time:"g:i A" }}
+                    </dd>
+                </div>
+
+                <div class="booking-summary__row">
+                    <dt>Duration</dt>
+                    <dd>1 hour</dd>
+                </div>
+
+                <div class="booking-summary__row booking-summary__total">
+                    <dt>Total price</dt>
+                    <dd>${{ facility.hourly_rate|floatformat:2 }} CAD</dd>
+                </div>
+
+            </dl>
+
+            <p class="booking-disclaimer">
+                This is a demonstration reservation.
+                No payment will be collected.
+                The final price is determined when the reservation is confirmed.
+            </p>
+
+            <form method="post" class="booking-actions">
+                {% csrf_token %}
+
+                {% if is_available %}
+                    <button type="submit" class="btn btn--primary btn--lg">
+                        Confirm reservation
+                    </button>
+                {% endif %}
+
+                <a href="{% url 'facilities:detail' facility.pk %}"
+                   class="btn btn--secondary">
+                    Back to availability
+                </a>
+            </form>
+
+        </div>
+    </div>
+</section>
+{% endblock %}

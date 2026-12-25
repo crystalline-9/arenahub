@@ -90,7 +90,9 @@
 
                     {% for slot in day.list %}
 
-                        <div class="availability-slot">
+                        <a href="{% url 'bookings:create' slot.pk %}"
+                            class="availability-slot">
+
                             <span class="availability-slot__time">
                                 {{ slot.start_time|time:"g:i A" }}
                                 –
@@ -98,9 +100,10 @@
                             </span>
 
                             <span class="availability-slot__status">
-                                Available
+                                Available / Reserve &#8594;
                             </span>
-                        </div>
+
+                        </a>
 
                     {% endfor %}
 
