@@ -47,3 +47,22 @@ Review this document at the end of each development milestone.
 Priorities and implementation decisions may change as the application evolves.
 
 Security, data integrity and core functionality take precedence over cosmetic enhancements.
+
+## Additional Improvements Identified During Day 4
+
+### UX-007 — In-progress reservation status
+
+- Priority: Low
+- Status: Deferred
+- Display a distinct "In Progress" status for reservations
+  that have started but have not yet ended.
+- Currently, these reservations remain in the Upcoming /
+  Active category and cannot be cancelled.
+
+### UX-008 — Custom cancellation confirmation dialog
+
+- Priority: Low
+- Status: Deferred
+- Replace the native browser confirmation dialog with an
+  accessible, application-styled confirmation modal.
+- Preserve server-side validation and CSRF protection.
