@@ -1,5 +1,6 @@
-﻿from rest_framework import serializers
+from rest_framework import serializers
 
+from .images import resolve_facility_image
 from .models import Facility, Sport, TimeSlot
 
 
@@ -11,6 +12,10 @@ class SportSerializer(serializers.ModelSerializer):
 
 class FacilitySerializer(serializers.ModelSerializer):
     sport = SportSerializer(read_only=True)
+    image = serializers.SerializerMethodField()
+
+    def get_image(self, obj):
+        return resolve_facility_image(obj)
 
     class Meta:
         model = Facility

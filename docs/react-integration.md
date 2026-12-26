@@ -1,4 +1,4 @@
-﻿# ArenaHub React Integration
+# ArenaHub React Integration
 
 ## Objective
 
@@ -71,8 +71,9 @@ artifacts will be excluded.
 The React interface will consume the existing REST API
 documented in docs/api.md.
 
-Local facility image resolution must be exposed through
-the API before completing facility card integration.
+Facility image resolution is exposed through the API using
+a shared backend utility. React consumes the resolved image
+URL without duplicating image resolution logic.
 
 Pagination must be handled explicitly by the client.
 

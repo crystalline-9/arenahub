@@ -1,4 +1,4 @@
-﻿# ArenaHub REST API
+# ArenaHub REST API
 
 ## Overview
 
@@ -98,14 +98,18 @@ Example facility representation:
         },
         "hourly_rate": "150.00",
         "capacity": 200,
-        "image": ""
+        "image": "/static/images/northpoint-ice-arena.webp"
     }
 
 Prices are decimal strings representing Canadian dollars.
 
-The image field currently represents the stored external
-image URL. Local demonstration images are resolved
-separately by the Django template layer.
+The image field returns a resolved, read-only image URL.
+Explicitly stored external URLs take priority over matching
+local WebP assets. If neither exists, an empty string is returned.
+
+Local image URLs are relative to the application origin.
+Django templates and REST API serializers share the same
+image resolution utility.
 
 ## Facility Detail
 
@@ -284,7 +288,7 @@ Day 5 verification:
 - Token-based authentication is not implemented.
 - Cross-origin client access is not configured.
 - API versioning is not implemented.
-- Local facility image URLs are not yet exposed by the API.
+- Production static image delivery requires deployment verification.
 - Business-rule errors currently use HTTP 400 rather than
   separate conflict-specific response codes.
 - Automated tests do not constitute a comprehensive
