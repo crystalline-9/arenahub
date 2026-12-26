@@ -1,4 +1,5 @@
-﻿import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import AvailabilityPicker from './AvailabilityPicker'
 
 function FacilityDetails({ facility, onClose }) {
   const headingRef = useRef(null)
@@ -70,6 +71,10 @@ function FacilityDetails({ facility, onClose }) {
           </div>
         </div>
       </div>
+      <AvailabilityPicker
+        key={facility.id}
+        facilityId={facility.id}
+      />
     </section>
   )
 }

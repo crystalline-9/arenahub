@@ -67,3 +67,110 @@
     padding: var(--space-4);
   }
 }
+
+/* Interactive availability picker */
+
+.react-availability {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.react-availability h3 {
+  font-size: var(--text-4xl);
+  font-style: italic;
+}
+
+.react-availability h4 {
+  font-size: var(--text-xl);
+  margin-top: var(--space-2);
+}
+
+.react-availability__dates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: var(--space-2);
+}
+
+.react-availability__slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: var(--space-3);
+}
+
+.react-availability__date,
+.react-availability__slot {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 56px;
+  padding: var(--space-3);
+  background: var(--color-black);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  text-align: center;
+  transition:
+    background var(--duration-fast),
+    border-color var(--duration-fast);
+}
+
+.react-availability__date:hover,
+.react-availability__slot:hover {
+  border-color: var(--color-primary);
+}
+
+.react-availability__date[aria-pressed="true"],
+.react-availability__slot[aria-pressed="true"] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-black);
+  font-weight: 700;
+}
+
+.react-availability__slot-status {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.react-availability__slot[aria-pressed="true"]
+.react-availability__slot-status {
+  color: var(--color-black);
+}
+
+.react-availability__selection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  background: var(--color-black);
+  border: 1px solid var(--color-primary);
+  border-left: 4px solid var(--color-primary);
+}
+
+@media (max-width: 640px) {
+  .react-availability__dates,
+  .react-availability__slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .react-availability__selection {
+    padding: var(--space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .react-availability__date,
+  .react-availability__slot {
+    transition: none;
+  }
+}
