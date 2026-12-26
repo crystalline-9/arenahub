@@ -20,6 +20,7 @@ function BookingCard({
   now,
   onCancel,
   cancellingId,
+  refreshing,
 }) {
   const status = getBookingStatus(booking, now)
 
@@ -73,7 +74,7 @@ function BookingCard({
         <button
           type="button"
           className="btn btn--danger btn--sm"
-          disabled={cancellingId !== null}
+          disabled={cancellingId !== null || refreshing}
           onClick={() => onCancel(booking)}
         >
           {cancellingId === booking.id

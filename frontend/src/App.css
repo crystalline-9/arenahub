@@ -279,3 +279,22 @@
     font-size: var(--text-2xl);
   }
 }
+
+/* Background API synchronization */
+
+.react-refresh-status {
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--color-primary);
+  background: var(--color-asphalt);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+/* API error recovery */
+
+.react-retry-button {
+  display: flex;
+  width: fit-content;
+  margin-top: var(--space-3);
+}

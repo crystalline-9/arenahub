@@ -13,6 +13,7 @@ function FacilityExplorer({
   const [selectedSport, setSelectedSport] = useState('')
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const [retryCount, setRetryCount] = useState(0)
   const [selectedFacility, setSelectedFacility] = useState(null)
 
   useEffect(() => {
@@ -47,7 +48,7 @@ function FacilityExplorer({
       })
 
     return () => controller.abort()
-  }, [selectedSport])
+  }, [selectedSport, retryCount])
 
   function handleSportChange(sport) {
     if (sport === selectedSport) {
@@ -110,7 +111,18 @@ function FacilityExplorer({
 
       {error && (
         <div className="react-explorer__status" role="alert">
-          Unable to load facilities: {error}
+          <span>Unable to load facilities: {error}</span>
+          <button
+            type="button"
+            className="btn btn--secondary btn--sm react-retry-button"
+            onClick={() => {
+              setError(null)
+              setLoading(true)
+              setRetryCount((previous) => previous + 1)
+            }}
+          >
+            Try again
+          </button>
         </div>
       )}
 

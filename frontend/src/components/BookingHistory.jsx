@@ -9,7 +9,12 @@ function BookingHistory({
 }) {
   const [bookings, setBookings] = useState([])
   const [loading, setLoading] = useState(true)
+  const [loadedRevision, setLoadedRevision] = useState(null)
+
+  const refreshing =
+    !loading && loadedRevision !== bookingRevision
   const [error, setError] = useState(null)
+  const [retryCount, setRetryCount] = useState(0)
   const [now, setNow] = useState(() => Date.now())
   const [cancellingId, setCancellingId] = useState(null)
   const [cancellationError, setCancellationError] = useState(null)
@@ -33,12 +38,13 @@ function BookingHistory({
       })
       .finally(() => {
         if (!controller.signal.aborted) {
+          setLoadedRevision(bookingRevision)
           setLoading(false)
         }
       })
 
     return () => controller.abort()
-  }, [bookingRevision])
+  }, [bookingRevision, retryCount])
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -51,6 +57,9 @@ function BookingHistory({
   async function handleCancel(booking) {
     if (
       cancellationLock.current ||
+      loading ||
+      refreshing ||
+      error ||
       !canCancelBooking(booking, Date.now())
     ) {
       return
@@ -130,6 +139,12 @@ function BookingHistory({
         All times are Eastern Time.
       </p>
 
+      {refreshing && (
+        <p className="react-refresh-status" role="status">
+          Updating your reservations...
+        </p>
+      )}
+
       {loading && (
         <div className="react-explorer__status" role="status">
           Loading your reservations...
@@ -138,7 +153,18 @@ function BookingHistory({
 
       {error && (
         <div className="react-booking-error" role="alert">
-          Unable to load your reservations: {error}
+          <span>Unable to load your reservations: {error}</span>
+          <button
+            type="button"
+            className="btn btn--secondary btn--sm react-retry-button"
+            onClick={() => {
+              setError(null)
+              setLoading(true)
+              setRetryCount((previous) => previous + 1)
+            }}
+          >
+            Try again
+          </button>
         </div>
       )}
 
@@ -189,6 +215,7 @@ function BookingHistory({
                       now={now}
                       onCancel={handleCancel}
                       cancellingId={cancellingId}
+                      refreshing={refreshing}
                     />
                   ))}
                 </div>

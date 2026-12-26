@@ -11,7 +11,12 @@ function AvailabilityPicker({
 }) {
   const [groups, setGroups] = useState([])
   const [loading, setLoading] = useState(true)
+  const [loadedRevision, setLoadedRevision] = useState(null)
+
+  const refreshing =
+    !loading && loadedRevision !== bookingRevision
   const [error, setError] = useState(null)
+  const [retryCount, setRetryCount] = useState(0)
   const [selectedDate, setSelectedDate] = useState(null)
   const [selectedSlotId, setSelectedSlotId] = useState(null)
   const [submitting, setSubmitting] = useState(false)
@@ -48,12 +53,13 @@ function AvailabilityPicker({
       })
       .finally(() => {
         if (!controller.signal.aborted) {
+          setLoadedRevision(bookingRevision)
           setLoading(false)
         }
       })
 
     return () => controller.abort()
-  }, [facilityId, bookingRevision])
+  }, [facilityId, bookingRevision, retryCount])
 
   const activeGroup = groups.find(
     (group) => group.date === selectedDate,
@@ -70,7 +76,14 @@ function AvailabilityPicker({
   }
 
   async function handleBooking() {
-    if (!isAuthenticated || !selectedSlot || submissionLock.current) {
+    if (
+      !isAuthenticated ||
+      !selectedSlot ||
+      loading ||
+      refreshing ||
+      error ||
+      submissionLock.current
+    ) {
       return
     }
 
@@ -127,6 +140,12 @@ function AvailabilityPicker({
         All times are displayed in Eastern Time (ET).
       </p>
 
+      {refreshing && (
+        <p className="react-refresh-status" role="status">
+          Updating availability...
+        </p>
+      )}
+
       {loading && (
         <p role="status">
           Loading available time slots...
@@ -134,9 +153,20 @@ function AvailabilityPicker({
       )}
 
       {error && (
-        <p role="alert">
-          Unable to load availability: {error}
-        </p>
+        <div className="react-booking-error" role="alert">
+          <span>Unable to load availability: {error}</span>
+          <button
+            type="button"
+            className="btn btn--secondary btn--sm react-retry-button"
+            onClick={() => {
+              setError(null)
+              setLoading(true)
+              setRetryCount((previous) => previous + 1)
+            }}
+          >
+            Try again
+          </button>
+        </div>
       )}
 
       {bookingError && (
@@ -184,7 +214,7 @@ function AvailabilityPicker({
                     type="button"
                     className="react-availability__date"
                     aria-pressed={selectedDate === group.date}
-                    disabled={submitting}
+                    disabled={submitting || refreshing}
                     onClick={() => handleDateChange(group.date)}
                   >
                     {group.label}
@@ -207,7 +237,7 @@ function AvailabilityPicker({
                         type="button"
                         className="react-availability__slot"
                         aria-pressed={selectedSlotId === slot.id}
-                        disabled={submitting}
+                        disabled={submitting || refreshing}
                         onClick={() => {
                           setSelectedSlotId(slot.id)
                           setBookingError(null)
@@ -272,7 +302,7 @@ function AvailabilityPicker({
                       <button
                         type="button"
                         className="btn btn--primary"
-                        disabled={submitting}
+                        disabled={submitting || refreshing}
                         onClick={handleBooking}
                       >
                         {submitting
