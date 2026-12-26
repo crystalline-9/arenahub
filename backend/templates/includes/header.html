@@ -12,6 +12,10 @@
                 Facilities
             </a>
 
+            <a href="{% url 'explore' %}" class="site-nav__link">
+                Explore
+            </a>
+
             {% if user.is_authenticated %}
 
             <a href="{% url 'bookings:list' %}"

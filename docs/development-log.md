@@ -158,4 +158,3 @@ Django system checks reported zero issues.
 ### Next Milestone
 
 Day 6: React integration and end-to-end application testing.
-

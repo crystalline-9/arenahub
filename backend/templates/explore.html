@@ -1,0 +1,30 @@
+﻿{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Explore Facilities | ArenaHub{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'react/app.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div id="arenahub-react-root"
+             data-authenticated="{{ user.is_authenticated|yesno:'true,false' }}">
+            <p role="status">Loading facility explorer...</p>
+        </div>
+
+        <noscript>
+            <p>
+                The interactive explorer requires JavaScript.
+                <a href="{% url 'facilities:list' %}">
+                    Browse our standard facility directory.
+                </a>
+            </p>
+        </noscript>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script type="module" src="{% static 'react/app.js' %}"></script>
+{% endblock %}

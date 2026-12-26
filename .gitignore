@@ -224,3 +224,10 @@ __marimo__/
 
 # Original design assets
 /assets/originals/
+
+# React frontend
+node_modules/
+.vite/
+*.local
+/backend/static/react/
+/backend/staticfiles/
