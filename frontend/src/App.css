@@ -17,3 +17,53 @@
   border-left: 4px solid var(--color-primary);
   background: var(--color-asphalt);
 }
+
+/* Selected facility panel */
+
+.react-facility-details {
+  margin-top: var(--space-8);
+  padding: var(--space-6);
+  background: var(--color-asphalt);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-primary);
+}
+
+.react-facility-details__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.react-facility-details__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.react-facility-details__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.react-facility-details__content h2 {
+  font-size: var(--text-4xl);
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .react-facility-details__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .react-facility-details {
+    padding: var(--space-4);
+  }
+}
