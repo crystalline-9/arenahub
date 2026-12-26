@@ -1,7 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import AvailabilityPicker from './AvailabilityPicker'
 
-function FacilityDetails({ facility, onClose }) {
+function FacilityDetails({
+  facility,
+  onClose,
+  isAuthenticated,
+  bookingRevision,
+  onBookingChange,
+}) {
   const headingRef = useRef(null)
   const [failedImage, setFailedImage] = useState(null)
 
@@ -74,6 +80,10 @@ function FacilityDetails({ facility, onClose }) {
       <AvailabilityPicker
         key={facility.id}
         facilityId={facility.id}
+        isAuthenticated={isAuthenticated}
+        bookingRevision={bookingRevision}
+        onBookingChange={onBookingChange}
+        hourlyRate={facility.hourly_rate}
       />
     </section>
   )

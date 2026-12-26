@@ -6,9 +6,11 @@ import App from './App.jsx'
 const root = document.getElementById('arenahub-react-root')
 
 if (root) {
+  const isAuthenticated = root.dataset.authenticated === 'true'
+
   createRoot(root).render(
     <StrictMode>
-      <App />
+      <App isAuthenticated={isAuthenticated} />
     </StrictMode>,
   )
 }

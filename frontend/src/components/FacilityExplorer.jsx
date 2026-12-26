@@ -3,7 +3,11 @@ import { getFacilities } from '../api/client'
 import FacilityCard from './FacilityCard'
 import FacilityDetails from './FacilityDetails'
 
-function FacilityExplorer() {
+function FacilityExplorer({
+  isAuthenticated,
+  bookingRevision,
+  onBookingChange,
+}) {
   const [facilities, setFacilities] = useState([])
   const [sports, setSports] = useState([])
   const [selectedSport, setSelectedSport] = useState('')
@@ -124,6 +128,9 @@ function FacilityExplorer() {
             <FacilityDetails
               key={selectedFacility.id}
               facility={selectedFacility}
+              isAuthenticated={isAuthenticated}
+              bookingRevision={bookingRevision}
+              onBookingChange={onBookingChange}
               onClose={() => {
                 setSelectedFacility(null)
                 document.getElementById('explorer-sport')?.focus()

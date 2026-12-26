@@ -1,13 +1,23 @@
-﻿import { useEffect, useState } from 'react'
-import { getAvailability } from '../api/client'
+import { useEffect, useRef, useState } from 'react'
+import { createBooking, getAvailability } from '../api/client'
 import { groupSlotsByDate, formatTimeRange } from '../utils/dates'
 
-function AvailabilityPicker({ facilityId }) {
+function AvailabilityPicker({
+  facilityId,
+  isAuthenticated,
+  hourlyRate,
+  bookingRevision,
+  onBookingChange,
+}) {
   const [groups, setGroups] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
   const [selectedDate, setSelectedDate] = useState(null)
   const [selectedSlotId, setSelectedSlotId] = useState(null)
+  const [submitting, setSubmitting] = useState(false)
+  const [bookingError, setBookingError] = useState(null)
+  const [bookingSuccess, setBookingSuccess] = useState(null)
+  const submissionLock = useRef(false)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -20,7 +30,14 @@ function AvailabilityPicker({ facilityId }) {
           const dateGroups = groupSlotsByDate(slots)
 
           setGroups(dateGroups)
-          setSelectedDate(dateGroups[0]?.date ?? null)
+          setError(null)
+
+          setSelectedDate((previous) =>
+            dateGroups.some((group) => group.date === previous)
+              ? previous
+              : dateGroups[0]?.date ?? null,
+          )
+
           setSelectedSlotId(null)
         }
       })
@@ -36,7 +53,7 @@ function AvailabilityPicker({ facilityId }) {
       })
 
     return () => controller.abort()
-  }, [facilityId])
+  }, [facilityId, bookingRevision])
 
   const activeGroup = groups.find(
     (group) => group.date === selectedDate,
@@ -49,6 +66,48 @@ function AvailabilityPicker({ facilityId }) {
   function handleDateChange(date) {
     setSelectedDate(date)
     setSelectedSlotId(null)
+    setBookingError(null)
+  }
+
+  async function handleBooking() {
+    if (!isAuthenticated || !selectedSlot || submissionLock.current) {
+      return
+    }
+
+    submissionLock.current = true
+    setSubmitting(true)
+    setBookingError(null)
+    setBookingSuccess(null)
+
+    try {
+      const booking = await createBooking(selectedSlot.id)
+
+      setBookingSuccess(booking)
+      setSelectedSlotId(null)
+
+      const remainingGroups = groups
+        .map((group) => ({
+          ...group,
+          slots: group.slots.filter(
+            (slot) => slot.id !== selectedSlot.id,
+          ),
+        }))
+        .filter((group) => group.slots.length > 0)
+
+      setGroups(remainingGroups)
+
+      if (!remainingGroups.some(
+        (group) => group.date === selectedDate,
+      )) {
+        setSelectedDate(remainingGroups[0]?.date ?? null)
+      }
+    } catch (err) {
+      setBookingError(err.message)
+    } finally {
+      onBookingChange()
+      submissionLock.current = false
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -80,6 +139,32 @@ function AvailabilityPicker({ facilityId }) {
         </p>
       )}
 
+      {bookingError && (
+        <div className="react-booking-error" role="alert">
+          Unable to confirm reservation: {bookingError}
+        </div>
+      )}
+
+      {bookingSuccess && (
+        <div className="react-booking-success" role="status">
+          <p className="eyebrow">Reservation confirmed</p>
+          <h4>{bookingSuccess.facility_name}</h4>
+          <p>Booking reference: #{bookingSuccess.id}</p>
+          <p>
+            {formatTimeRange(
+              bookingSuccess.start_time,
+              bookingSuccess.end_time,
+            )}
+          </p>
+          <p>
+            Total: ${Number(bookingSuccess.total_price).toFixed(2)} CAD
+          </p>
+          <a href="/bookings/" className="btn btn--secondary btn--sm">
+            View my bookings
+          </a>
+        </div>
+      )}
+
       {!loading && !error && (
         <>
           {groups.length === 0 ? (
@@ -99,6 +184,7 @@ function AvailabilityPicker({ facilityId }) {
                     type="button"
                     className="react-availability__date"
                     aria-pressed={selectedDate === group.date}
+                    disabled={submitting}
                     onClick={() => handleDateChange(group.date)}
                   >
                     {group.label}
@@ -121,7 +207,11 @@ function AvailabilityPicker({ facilityId }) {
                         type="button"
                         className="react-availability__slot"
                         aria-pressed={selectedSlotId === slot.id}
-                        onClick={() => setSelectedSlotId(slot.id)}
+                        disabled={submitting}
+                        onClick={() => {
+                          setSelectedSlotId(slot.id)
+                          setBookingError(null)
+                        }}
                       >
                         <span>
                           {formatTimeRange(
@@ -162,6 +252,42 @@ function AvailabilityPicker({ facilityId }) {
                   <p className="text-muted">
                     One-hour reservation
                   </p>
+
+                  <p className="facility-card__price">
+                    ${Number(hourlyRate).toFixed(2)} CAD
+                  </p>
+
+                  {isAuthenticated ? (
+                    <>
+                      <p className="text-muted">
+                        Review your selected date, time and estimated price
+                        before confirming your reservation.
+                      </p>
+
+                      <p className="text-muted">
+                        This is a demonstration platform.
+                        No payment will be collected.
+                      </p>
+
+                      <button
+                        type="button"
+                        className="btn btn--primary"
+                        disabled={submitting}
+                        onClick={handleBooking}
+                      >
+                        {submitting
+                          ? 'Confirming reservation...'
+                          : 'Confirm reservation'}
+                      </button>
+                    </>
+                  ) : (
+                    <a
+                      className="btn btn--primary"
+                      href="/accounts/login/?next=/explore/"
+                    >
+                      Log in to reserve
+                    </a>
+                  )}
                 </div>
               )}
             </>

@@ -174,3 +174,108 @@
     transition: none;
   }
 }
+
+/* Reservation submission feedback */
+
+.react-booking-success,
+.react-booking-error {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-black);
+  border: 1px solid var(--color-border);
+}
+
+.react-booking-success {
+  border-left: 4px solid #22C55E;
+}
+
+.react-booking-error {
+  border-left: 4px solid #EF4444;
+}
+
+.react-booking-success .btn {
+  align-self: flex-start;
+}
+
+.react-availability button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* React personal booking history */
+
+.react-booking-history {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-block: var(--space-8);
+  border-top: 3px solid var(--color-primary);
+}
+
+.react-booking-history > h2 {
+  font-size: var(--text-4xl);
+  font-style: italic;
+  font-weight: 800;
+}
+
+.react-booking-history__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.react-booking-history__stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  background: var(--color-asphalt);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-primary);
+}
+
+.react-booking-history__stat strong {
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.react-booking-history__stat span {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.react-booking-history__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.react-booking-history__group > h3 {
+  font-size: var(--text-2xl);
+  font-style: italic;
+}
+
+.react-booking-history button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .react-booking-history__stats {
+    gap: var(--space-2);
+  }
+
+  .react-booking-history__stat {
+    padding: var(--space-3);
+  }
+
+  .react-booking-history__stat strong {
+    font-size: var(--text-2xl);
+  }
+}
