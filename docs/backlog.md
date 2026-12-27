@@ -10,12 +10,12 @@ Items are intentionally deferred when they are not required for the current MVP 
 
 | ID | Enhancement | Priority | Status |
 |---|---|---|---|
-| UX-001 | Display reserved time slots as disabled or greyed-out cards instead of removing them from the schedule. | Medium | Deferred |
-| UX-002 | Preserve chronological schedule positions when reservations are created or cancelled. | Medium | Deferred |
-| UX-003 | Display explicit success notifications after reservation creation and cancellation. | High | Planned |
-| UX-004 | Redirect users to My Bookings after successful reservation creation. | High | Planned |
-| UX-005 | Conduct a cohesive visual review of all pages, including typography, spacing, responsiveness and interaction states. | Medium | Planned |
-| UX-006 | Conduct a more comprehensive accessibility review, including keyboard navigation, contrast and screen reader behaviour. | Medium | Planned |
+| UX-001 | Display reserved time slots as disabled or greyed-out cards instead of removing them from the schedule. | High | Planned - Day 7 |
+| UX-002 | Preserve chronological schedule positions when reservations are created or cancelled. | High | Planned - Day 7 |
+| UX-003 | Display explicit success notifications after reservation creation and cancellation. | High | Completed |
+| UX-004 | Redirect Django users to My Bookings after successful reservation creation. | High | Completed |
+| UX-005 | Conduct a cohesive visual review of all pages, including typography, spacing, responsiveness and interaction states. | Medium | Planned - Day 7 |
+| UX-006 | Conduct a more comprehensive accessibility review, including keyboard navigation, contrast and screen reader behaviour. | Medium | Partially completed |
 
 ### Schedule Availability Enhancement
 
@@ -53,11 +53,11 @@ Security, data integrity and core functionality take precedence over cosmetic en
 ### UX-007 — In-progress reservation status
 
 - Priority: Low
-- Status: Deferred
-- Display a distinct "In Progress" status for reservations
-  that have started but have not yet ended.
-- Currently, these reservations remain in the Upcoming /
-  Active category and cannot be cancelled.
+- Status: Completed in React; Django presentation pending.
+- React distinguishes upcoming and in-progress reservations.
+- The standard Django dashboard retains its existing active
+  reservation presentation.
+- Server-side rules prevent cancellation after a reservation starts.
 
 ### UX-008 — Custom cancellation confirmation dialog
 
@@ -66,3 +66,47 @@ Security, data integrity and core functionality take precedence over cosmetic en
 - Replace the native browser confirmation dialog with an
   accessible, application-styled confirmation modal.
 - Preserve server-side validation and CSRF protection.
+
+## Additional Improvements Identified During Day 6
+
+### UX-009 - Realistic fictional facility descriptions
+
+- Priority: High
+- Status: Planned - Day 7
+- Replace generic descriptions with individualized facility content.
+- Update the demo seed command and existing fictional demo records.
+- Maintain consistent descriptions across Django and React.
+- Retain the project's fictional facility disclosure.
+
+### UX-010 - Cross-tab reservation synchronization
+
+- Priority: Low
+- Status: Deferred
+- Evaluate synchronization between independent browser tabs.
+- Current React synchronization operates within the mounted application.
+
+### TECH-006 - Automated React component and browser testing
+
+- Priority: Medium
+- Status: Deferred
+- Extend existing API client and utility tests with rendered-component
+  and browser-based integration tests.
+
+### TECH-007 - Production frontend cache invalidation
+
+- Priority: Medium
+- Status: Deferred
+- Evaluate hashed asset filenames and manifest-based asset resolution.
+
+## Day 6 Backlog Review
+
+The core React integration is complete and locally verified.
+
+The Day 7 schedule enhancement must preserve reservation privacy,
+server-side validation and database integrity across both interfaces.
+
+Any changes to availability response semantics must be reflected
+in the API documentation and regression tests.
+
+Production infrastructure, concurrency validation and comprehensive
+accessibility testing remain outstanding.
