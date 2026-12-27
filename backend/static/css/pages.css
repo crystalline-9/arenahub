@@ -276,6 +276,10 @@
 }
 
 @media (max-width: 480px) {
+    .facility-detail__stats {
+        grid-template-columns: 1fr;
+    }
+
     .facility-detail__stat {
         padding: var(--space-4);
     }
